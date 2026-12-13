@@ -81,6 +81,14 @@ export async function diorama(
     s.zIndex = a.z;
     s.position.set(x, y);
     s.scale.set(width / a.width);
+    if (id === "florist") {
+      // Clip behind the solid front panel, above the gap under the counter.
+      const mask = new Graphics()
+        .rect(x - width, y - s.height, width * 2, s.height - 60)
+        .fill(0xffffff);
+      world.addChild(mask);
+      s.mask = mask;
+    }
     props.set(id, s);
     world.addChild(s);
   }
