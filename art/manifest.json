@@ -1,0 +1,564 @@
+{
+  "version": "1.0.0",
+  "status": "ready",
+  "referenceFrames": {
+    "desktop": {
+      "street": "frames/desktop-street.png",
+      "receipt": "frames/desktop-receipt.png",
+      "comparison": "frames/desktop-comparison.png",
+      "issue": "frames/desktop-issue.png",
+      "arrival": "frames/desktop-arrival.png",
+      "evening": "frames/desktop-evening.png",
+      "idle": "frames/desktop-idle.png",
+      "lift": "frames/desktop-lift.png",
+      "pass": "frames/desktop-pass.png",
+      "step": "frames/desktop-step.png"
+    },
+    "mobile": {
+      "street": "frames/mobile-street.png",
+      "receipt": "frames/mobile-receipt.png",
+      "comparison": "frames/mobile-comparison.png",
+      "issue": "frames/mobile-issue.png",
+      "arrival": "frames/mobile-arrival.png",
+      "evening": "frames/mobile-evening.png",
+      "idle": "frames/mobile-idle.png",
+      "lift": "frames/mobile-lift.png",
+      "pass": "frames/mobile-pass.png",
+      "step": "frames/mobile-step.png"
+    }
+  },
+  "assets": [
+    {
+      "id": "street",
+      "file": "assets/street.png",
+      "width": 2172,
+      "height": 410,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 0,
+      "source": "sources/street.png",
+      "crop": [
+        0,
+        185,
+        2172,
+        410
+      ]
+    },
+    {
+      "id": "mint",
+      "file": "assets/mint.png",
+      "width": 830,
+      "height": 875,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 10,
+      "source": "sources/rooms.png",
+      "crop": [
+        10,
+        0,
+        830,
+        875
+      ]
+    },
+    {
+      "id": "iris",
+      "file": "assets/iris.png",
+      "width": 830,
+      "height": 875,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 10,
+      "source": "sources/rooms.png",
+      "crop": [
+        935,
+        0,
+        830,
+        875
+      ]
+    },
+    {
+      "id": "mintClosed",
+      "file": "assets/mintClosed.png",
+      "width": 830,
+      "height": 875,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 10,
+      "source": "sources/closed.png",
+      "crop": [
+        10,
+        0,
+        830,
+        875
+      ]
+    },
+    {
+      "id": "irisClosed",
+      "file": "assets/irisClosed.png",
+      "width": 830,
+      "height": 875,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 10,
+      "source": "sources/closed.png",
+      "crop": [
+        935,
+        0,
+        830,
+        875
+      ]
+    },
+    {
+      "id": "mintFurnished",
+      "file": "assets/mintFurnished.png",
+      "width": 830,
+      "height": 875,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 10,
+      "source": "sources/shops.png",
+      "crop": [
+        10,
+        0,
+        830,
+        875
+      ]
+    },
+    {
+      "id": "irisFurnished",
+      "file": "assets/irisFurnished.png",
+      "width": 830,
+      "height": 875,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 10,
+      "source": "sources/shops.png",
+      "crop": [
+        935,
+        0,
+        830,
+        875
+      ]
+    },
+    {
+      "id": "master",
+      "file": "assets/master.png",
+      "width": 690,
+      "height": 820,
+      "anchor": {
+        "x": 0.27,
+        "y": 1
+      },
+      "z": 15,
+      "source": "sources/staff.png",
+      "crop": [
+        130,
+        40,
+        690,
+        820
+      ]
+    },
+    {
+      "id": "florist",
+      "file": "assets/florist.png",
+      "width": 590,
+      "height": 820,
+      "anchor": {
+        "x": 0.72,
+        "y": 1
+      },
+      "z": 15,
+      "source": "sources/staff.png",
+      "crop": [
+        1010,
+        40,
+        590,
+        820
+      ]
+    },
+    {
+      "id": "station",
+      "file": "assets/station.png",
+      "width": 730,
+      "height": 875,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 20,
+      "source": "sources/furniture.png",
+      "crop": [
+        135,
+        10,
+        730,
+        875
+      ]
+    },
+    {
+      "id": "counter",
+      "file": "assets/counter.png",
+      "width": 670,
+      "height": 670,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 20,
+      "source": "sources/furniture.png",
+      "crop": [
+        985,
+        195,
+        670,
+        670
+      ]
+    },
+    {
+      "id": "neutral",
+      "file": "assets/neutral.png",
+      "width": 1254,
+      "height": 1254,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 10,
+      "source": "sources/neutral.png",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "anna",
+      "file": "assets/anna.png",
+      "width": 350,
+      "height": 475,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9747368421052631
+      },
+      "z": 40,
+      "source": "sources/poses.png",
+      "crop": [
+        242,
+        10,
+        350,
+        475
+      ],
+      "hand": {
+        "x": 0.16285714285714287,
+        "y": 0.2968421052631579
+      }
+    },
+    {
+      "id": "annaPass",
+      "file": "assets/annaPass.png",
+      "width": 350,
+      "height": 475,
+      "anchor": {
+        "x": 0.47714285714285715,
+        "y": 0.9747368421052631
+      },
+      "z": 40,
+      "source": "sources/poses.png",
+      "crop": [
+        957,
+        10,
+        350,
+        475
+      ],
+      "hand": {
+        "x": 0.11714285714285715,
+        "y": 0.2968421052631579
+      }
+    },
+    {
+      "id": "annaStep",
+      "file": "assets/annaStep.png",
+      "width": 350,
+      "height": 475,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9747368421052631
+      },
+      "z": 40,
+      "source": "sources/poses.png",
+      "crop": [
+        242,
+        523,
+        350,
+        475
+      ],
+      "hand": {
+        "x": 0.16285714285714287,
+        "y": 0.2968421052631579
+      }
+    },
+    {
+      "id": "annaStop",
+      "file": "assets/annaStop.png",
+      "width": 350,
+      "height": 475,
+      "anchor": {
+        "x": 0.44285714285714284,
+        "y": 0.9747368421052631
+      },
+      "z": 40,
+      "source": "sources/poses.png",
+      "crop": [
+        957,
+        523,
+        350,
+        475
+      ],
+      "hand": {
+        "x": 0.11714285714285715,
+        "y": 0.2968421052631579
+      }
+    },
+    {
+      "id": "envelope",
+      "file": "assets/envelope.png",
+      "width": 516,
+      "height": 370,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 45,
+      "source": "sources/props.png",
+      "crop": [
+        63,
+        133,
+        516,
+        370
+      ]
+    },
+    {
+      "id": "bouquet",
+      "file": "assets/bouquet.png",
+      "width": 585,
+      "height": 570,
+      "anchor": {
+        "x": 0.74,
+        "y": 0.79
+      },
+      "z": 42,
+      "source": "sources/props.png",
+      "crop": [
+        620,
+        14,
+        585,
+        570
+      ]
+    },
+    {
+      "id": "sign",
+      "file": "assets/sign.png",
+      "width": 500,
+      "height": 622,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 50,
+      "source": "sources/props.png",
+      "crop": [
+        80,
+        616,
+        500,
+        622
+      ]
+    },
+    {
+      "id": "receipt",
+      "file": "assets/receipt.png",
+      "width": 347,
+      "height": 584,
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "z": 60,
+      "source": "sources/props.png",
+      "crop": [
+        744,
+        625,
+        347,
+        584
+      ]
+    },
+    {
+      "id": "tree",
+      "file": "assets/tree.png",
+      "width": 650,
+      "height": 970,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 5,
+      "source": "sources/garden.png",
+      "crop": [
+        30,
+        32,
+        650,
+        970
+      ]
+    },
+    {
+      "id": "lamp",
+      "file": "assets/lamp.png",
+      "width": 220,
+      "height": 1008,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "z": 6,
+      "source": "sources/garden.png",
+      "crop": [
+        1120,
+        0,
+        220,
+        1008
+      ]
+    },
+    {
+      "id": "annaLift",
+      "file": "assets/annaLift.png",
+      "width": 1024,
+      "height": 1536,
+      "anchor": {
+        "x": 0.537109375,
+        "y": 0.9700520833333334
+      },
+      "z": 40,
+      "source": "sources/passing.png",
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "hand": {
+        "x": 0.16796875,
+        "y": 0.2942708333333333
+      }
+    },
+    {
+      "id": "walker",
+      "file": "assets/walker.png",
+      "width": 820,
+      "height": 710,
+      "anchor": {
+        "x": 0.3170731707317073,
+        "y": 0.971830985915493
+      },
+      "z": 35,
+      "source": "sources/walkers.png",
+      "crop": [
+        90,
+        0,
+        820,
+        710
+      ]
+    },
+    {
+      "id": "walkerPass",
+      "file": "assets/walkerPass.png",
+      "width": 820,
+      "height": 710,
+      "anchor": {
+        "x": 0.24390243902439024,
+        "y": 0.971830985915493
+      },
+      "z": 35,
+      "source": "sources/walkers.png",
+      "crop": [
+        1230,
+        0,
+        820,
+        710
+      ]
+    }
+  ],
+  "routes": {
+    "desktop": {
+      "issue": {
+        "x": 0.6423611111111112,
+        "y": 0.803409090909091
+      },
+      "irisExit": {
+        "x": 0.6875,
+        "y": 0.7386363636363636
+      },
+      "pass": {
+        "x": 0.58125,
+        "y": 0.8545454545454545
+      },
+      "via": {
+        "x": 0.5243055555555556,
+        "y": 0.8829545454545454
+      },
+      "lift": {
+        "x": 0.4666666666666667,
+        "y": 0.8761363636363636
+      },
+      "step": {
+        "x": 0.4048611111111111,
+        "y": 0.8454545454545455
+      },
+      "mintEntry": {
+        "x": 0.3423611111111111,
+        "y": 0.7386363636363636
+      }
+    },
+    "mobile": {
+      "issue": {
+        "x": 0.6423611111111112,
+        "y": 0.7677083333333333
+      },
+      "irisExit": {
+        "x": 0.6875,
+        "y": 0.7083333333333333
+      },
+      "pass": {
+        "x": 0.58125,
+        "y": 0.8145833333333333
+      },
+      "via": {
+        "x": 0.5243055555555556,
+        "y": 0.840625
+      },
+      "lift": {
+        "x": 0.4666666666666667,
+        "y": 0.834375
+      },
+      "step": {
+        "x": 0.4048611111111111,
+        "y": 0.80625
+      },
+      "mintEntry": {
+        "x": 0.3423611111111111,
+        "y": 0.7083333333333333
+      }
+    }
+  }
+}
