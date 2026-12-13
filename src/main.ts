@@ -2,7 +2,7 @@ import ConfirmationService from "primevue/confirmationservice";
 import { createApp } from "vue";
 import PrimeVue from "primevue/config";
 import { exchangeAura } from "./theme";
-import { createRouter, createWebHistory } from "vue-router";
+import { createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 import App from "./App.vue";
 import "./style.css";
 import "./ticket.css";
@@ -10,7 +10,9 @@ import "./workspace.css";
 import Home from "./Home.vue";
 const workspace = () => import("./Workspace.vue");
 const router = createRouter({
-  history: createWebHistory(),
+  history: import.meta.env.MODE === "pages"
+    ? createWebHashHistory(import.meta.env.BASE_URL)
+    : createWebHistory(),
   routes: [
     { path: "/", component: Home },
     { path: "/demo", component: workspace, props: { kind: "demo" } },
@@ -30,6 +32,9 @@ const router = createRouter({
   ],
   scrollBehavior: () => ({ top: 0 }),
 });
+if (import.meta.env.MODE === "pages") {
+  router.beforeEach(to => to.path.startsWith("/exchange/") || to.name === "public" ? "/demo" : true);
+}
 createApp(App)
   .use(PrimeVue, {
     locale: {

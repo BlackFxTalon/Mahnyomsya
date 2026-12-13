@@ -13,5 +13,5 @@ export type Frame = {
   elapsed: number;
 };
 export function imageUrl(file: string) {
-  return "/art/" + file + "?v=" + encodeURIComponent(art!.version);
+  return import.meta.env.BASE_URL + "art/" + file + "?v=" + encodeURIComponent(art!.version);
 }

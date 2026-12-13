@@ -14,7 +14,9 @@ const qr = ref(""),
 watch(
   () => props.gift.publicId,
   async (id) => {
-    url.value = location.origin + "/gift/" + id;
+    url.value = import.meta.env.MODE === "pages"
+      ? location.origin + import.meta.env.BASE_URL + "#/demo"
+      : location.origin + "/gift/" + id;
     qr.value = await QRCode.toDataURL(url.value, {
       width: 320,
       errorCorrectionLevel: "M",
