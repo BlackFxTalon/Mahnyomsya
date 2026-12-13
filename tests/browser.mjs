@@ -170,6 +170,12 @@ try {
   await a.getByText("Анна · вымышленный пример").waitFor();
   await a.getByText("1 350 ₽ с визита").waitFor();
   await shot(a, "mobile-receipt");
+  await click(a, "Я — Ирис");
+  await a.getByText("Максим · вымышленный пример").waitFor();
+  await a.getByText("Ирис · Один визит").waitFor();
+  assert.match(await a.locator(".receipt").innerText(), /Букет.*Доставка/s);
+  await click(a, "Я — Мята");
+  await a.getByText("Анна · вымышленный пример").waitFor();
   await click(a, "Назад к улице");
   assert.equal(await stats(), mid);
   assert(

@@ -41,8 +41,15 @@ const props = defineProps<{
   demo: boolean;
   none?: boolean;
 }>();
-const host = ref<HTMLElement>(),
-  direction = ref<Role>("A");
+const host = ref<HTMLElement>();
+const homeDirection = ref<Role>("A");
+const direction = computed(() =>
+  props.home ? homeDirection.value : props.role,
+);
+watch(direction, () => {
+  if (story.value) storyMs.value = still.value || failed.value ? 5400 : 0;
+  wake();
+});
 const envelopeStyle = ref<Record<string, string>>();
 const ms = ref(0),
   playing = ref(false),
@@ -83,7 +90,8 @@ function draw() {
           ? 0.5
           : 0.5 - 0.42 * Math.cos(ambient / 1200)
         : -1;
-    if (!ms.value && props.demo) return r === "A" ? 0.5 : -1;
+    if (props.demo && (!playing.value || still.value))
+      return r === direction.value ? 0.5 : -1;
     if (still.value) return -1;
     const next = stats.value[r].next;
     return next && next.at - ms.value <= 840
@@ -100,7 +108,7 @@ function draw() {
     a: path("A"),
     b: path("B"),
     story: story.value ? storyMs.value : -1,
-    ambient: !!props.none,
+    ambient: !!props.none && !story.value,
     evening,
     neutral: !props.demo,
     elapsed: still.value ? 0 : ambient,
@@ -177,7 +185,7 @@ function closeStory() {
 }
 function flip() {
   if (story.value) return;
-  direction.value = other(direction.value);
+  homeDirection.value = other(homeDirection.value);
   wake();
 }
 function visibility() {
@@ -318,10 +326,14 @@ onUnmounted(() => {
         >
           {{
             storyMs < 800
-              ? "День 1 · Букет и конверт"
+              ? direction === "A"
+                ? "День 1 · Букет и конверт"
+                : "День 1 · Маникюр и конверт"
               : storyMs < 2100
                 ? "Через три дня"
-                : "День 4 · Первый маникюр"
+                : direction === "A"
+                  ? "День 4 · Первый маникюр"
+                  : "День 4 · Букет с доставкой"
           }}
         </div>
         <div v-else-if="!story && !home && !none" class="payments">
@@ -343,7 +355,11 @@ onUnmounted(() => {
           >
         </div>
       </div>
-      <VisitReceipt v-if="!home && story && storyMs >= 3500" receiver="A" />
+      <VisitReceipt
+        v-if="!home && story && storyMs >= 3500"
+        :key="direction"
+        :receiver="direction"
+      />
       <div v-if="home" class="businesses">
         {{ terms.A.name }}
         <Button
@@ -423,16 +439,29 @@ onUnmounted(() => {
       </template>
     </div>
     <div v-else-if="story" class="story">
-      <h3>Анна · вымышленный пример</h3>
-      <p>
-        В первый день Анна купила букет за 3 500 ₽ в «Ирисе» и получила конверт.
-        Эта покупка в расчёт не входит.
-      </p>
-      <p>
-        На четвёртый день впервые пришла в «Мяту». Из 2 500 ₽ за маникюр 1 000 ₽
-        ушла на материалы и работу, 150 ₽ на уход. До разовых расходов осталось
-        1 350 ₽.
-      </p>
+      <template v-if="direction === 'A'">
+        <h3>Анна · вымышленный пример</h3>
+        <p>
+          В первый день Анна купила букет за 3 500 ₽ в «Ирисе» и получила
+          конверт. Эта покупка в расчёт не входит.
+        </p>
+        <p>
+          На четвёртый день впервые пришла в «Мяту». Из 2 500 ₽ за маникюр 1 000
+          ₽ ушла на материалы и работу, 150 ₽ на уход. До разовых расходов
+          осталось 1 350 ₽.
+        </p>
+      </template>
+      <template v-else>
+        <h3>Максим · вымышленный пример</h3>
+        <p>
+          В первый день после маникюра в «Мяте» Максим получил сертификат на
+          доставку букета. Маникюр в расчёт «Ириса» не входит.
+        </p>
+        <p>
+          На четвёртый день Максим впервые заказал букет в «Ирисе». Доставку
+          оплатил магазин.
+        </p>
+      </template>
       <small>Исходный пример. История не меняет счётчики.</small>
       <Button variant="outlined" ref="back" @click="closeStory"
         >Назад к улице</Button

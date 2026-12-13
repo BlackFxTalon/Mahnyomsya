@@ -172,7 +172,7 @@ export async function diorama(
     const route = mobile ? "mobile" : "desktop";
     const path = routes[route];
     const issue = f.story >= 0 && f.story < 800;
-    const fromMint = f.home && f.b >= 0;
+    const fromMint = !f.neutral && f.b >= 0 && f.a < 0;
     const counterX = fromMint ? 430 : 1010;
     timeline.time(Math.max(0, f.story) / 1000);
     const scale = w / 1440;
@@ -182,7 +182,7 @@ export async function diorama(
     const night = f.evening;
     for (const [id, s] of props) {
       if (id === "walker") {
-        s.visible = f.ambient;
+        s.visible = f.ambient && !fromMint;
         s.x = ((184 + f.elapsed * 0.069 + 190) % 1820) - 190;
         s.texture =
           textures.get(
@@ -227,7 +227,7 @@ export async function diorama(
       // about 135 source pixels ahead of the foot anchor.
       const walking = progress > 0 && progress < 1;
       const stride = walking && Math.floor(progress * 10) % 2 === 1;
-      const candidate = fromMint
+      const candidate = reverse && !f.neutral
         ? stride || !textures.has("walkerPass")
           ? "walker"
           : "walkerPass"
