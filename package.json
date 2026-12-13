@@ -1,0 +1,47 @@
+{
+  "name": "mahnyomsya",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "api": "node server/main.ts",
+    "check": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run check && vite build",
+    "start": "node server/main.ts",
+    "e2e": "node tests/browser.mjs && node tests/controls.mjs",
+    "lifecycle": "node tests/lifecycle.mjs",
+    "frames": "node tests/frames.mjs",
+    "restart": "node tests/restart.mjs"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@fontsource/golos-text": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/roboto-slab": "^5.3.1",
+    "@lucide/vue": "^1.91.0",
+    "@primeuix/themes": "^3.1.1",
+    "fastify": "^5.12.9",
+    "gsap": "^3.15.1",
+    "pixi.js": "^8.23.0",
+    "primevue": "^4.5.5",
+    "qrcode": "^1.5.4",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/qrcode": "^1.5.6",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "jsqr": "^1.4.0",
+    "playwright": "^1.66.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.1"
+  }
+}
