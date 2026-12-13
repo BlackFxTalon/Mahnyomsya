@@ -1,0 +1,22 @@
+[Unit]
+Description=Mahnyomsya
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=mahnyomsya
+WorkingDirectory=/opt/mahnyomsya
+Environment=NODE_ENV=production
+Environment=PORT=3310
+Environment=DB_FILE=/var/lib/mahnyomsya/exchanges.sqlite
+ExecStart=/usr/bin/node server/main.ts
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

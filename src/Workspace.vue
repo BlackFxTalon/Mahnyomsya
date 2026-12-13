@@ -38,7 +38,6 @@ import Launch from "./Launch.vue";
 import PaperClip from "./PaperClip.vue";
 
 const props = defineProps<{ kind: "demo" | "draft" | "remote"; id?: string }>();
-const localDraft = import.meta.env.MODE === "pages" && props.kind === "draft";
 const demo = props.kind === "demo",
   draft = props.kind === "draft",
   remote = props.kind === "remote";
@@ -395,10 +394,6 @@ function renew() {
           >
         </div>
       </header>
-      <Message v-if="localDraft" severity="info">
-        Черновик сохраняется в этом браузере. На GitHub Pages можно проверить расчёт
-        и посмотреть приглашение. Для отправки партнёру нужна серверная версия.
-      </Message>
       <div v-if="!draft" class="exchange-status">
         <p>
           <b
@@ -461,7 +456,7 @@ function renew() {
             {{ editing ? "Вернуться к правке" : "Назад" }}
           </Button>
           <Button
-            v-if="editing && !localDraft"
+            v-if="editing"
             class="primary"
             :disabled="busy || invalid || conflict || expired"
             @click="send(draft ? 'create' : 'revisions')"
