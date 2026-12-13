@@ -1,0 +1,681 @@
+@import "@fontsource/oswald/cyrillic-700.css";
+@import "@fontsource/oswald/latin-700.css";
+@import "@fontsource/golos-text/cyrillic-600.css";
+@import "@fontsource/golos-text/latin-600.css";
+@import "@fontsource/golos-text/cyrillic-400.css";
+@import "@fontsource/golos-text/latin-400.css";
+@import "@fontsource/golos-text/cyrillic-900.css";
+@import "@fontsource/golos-text/latin-900.css";
+@import "@fontsource/roboto-slab/cyrillic-900.css";
+
+body:has(.ticket-nav, .gift-page) {
+  --ink: #321136;
+  --paper: url("./paper.webp") center / 780px;
+  --spread: min(94vw, max(940px, 169svh), 2160px);
+  padding: 0;
+  min-height: 100svh;
+  color: var(--ink);
+  background: #d9d3ff var(--paper);
+  background-blend-mode: multiply;
+  font:
+    400 1rem/1.26 "Golos Text",
+    sans-serif;
+}
+.ticket-nav,
+.home {
+  width: var(--spread);
+  max-width: none;
+  margin: auto;
+  container-type: inline-size;
+}
+.ticket-nav {
+  height: calc(var(--spread) * 0.082);
+  min-height: 76px;
+  border: none;
+  padding-inline: 1%;
+  flex-wrap: nowrap;
+  gap: 1.8%;
+}
+.ticket-nav a,
+.home footer a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+}
+.ticket-nav .brand {
+  margin-right: auto;
+  font:
+    900 4.1cqw/1 "Golos Text",
+    sans-serif;
+  letter-spacing: -0.026em;
+  gap: 0.15em;
+}
+.brand svg {
+  width: 1.8em;
+}
+.ticket-nav .create-action,
+.ticket-nav .p-button {
+  font:
+    400 max(16px, 1.58cqw)/1.1 "Golos Text",
+    sans-serif;
+  letter-spacing: -0.03em;
+  padding: 0.56em 1em;
+  border: 0.115em solid;
+  border-radius: 2em;
+  min-height: 44px;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    scale 0.2s;
+}
+.ticket-nav .p-button.secondary-action {
+  padding-inline: 0.5em;
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+.ticket-nav .p-button svg {
+  display: none;
+}
+.ticket-nav .p-button.secondary-action:enabled:hover {
+  background: #ffffff52;
+  border-color: transparent;
+  box-shadow: none;
+}
+.ticket-nav .create-action:hover {
+  background: var(--ink);
+  color: #fff3e1;
+  border-color: var(--ink);
+}
+.ticket-nav :focus-visible,
+.home :focus-visible {
+  outline: 3px solid #482eb4 !important;
+  outline-offset: 3px;
+}
+.home {
+  position: relative;
+  isolation: isolate;
+}
+/* Keep the punched paper behind the controls so focus rings and shadows stay intact. */
+.home::before,
+.home .street::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  background-blend-mode: multiply;
+  border-radius: 1cqw;
+}
+.home::before {
+  background: #ff886d var(--paper);
+  background-blend-mode: multiply;
+  width: 31%;
+  top: 1%;
+  height: calc(100% - 4.6cqw);
+  right: 0.05%;
+  transform: rotate(4deg);
+  box-shadow: 0 0.45cqw 0.65cqw #35173252;
+}
+.home .street {
+  position: relative;
+  display: grid;
+  grid-template-columns: 66% 34%;
+  align-items: center;
+  min-height: 45cqw;
+  filter: drop-shadow(0 0.22cqw 0.12cqw #56281152)
+    drop-shadow(0 1.2cqw 1cqw #35113942);
+}
+.home .street::before {
+  inset: 0;
+  background: #fff6ea var(--paper);
+  background-blend-mode: multiply;
+  box-shadow:
+    inset 0 2px 3px #fff,
+    inset 0 -3px 4px #9c603645;
+  --hole: transparent 97%, #000;
+  mask:
+    radial-gradient(circle 3.8cqw at left, var(--hole)),
+    radial-gradient(circle 3.8cqw at right, var(--hole)),
+    radial-gradient(circle 2.8cqw at top left, var(--hole)),
+    radial-gradient(circle 2.8cqw at bottom left, var(--hole)),
+    radial-gradient(circle 2.8cqw at top right, var(--hole)),
+    radial-gradient(circle 2.8cqw at bottom right, var(--hole)),
+    radial-gradient(circle 1.45cqw at 66% top, var(--hole)),
+    radial-gradient(circle 1.45cqw at 66% bottom, var(--hole)),
+    radial-gradient(circle at 66% 50%, transparent 0.48cqw, #000 0.54cqw)
+      center / 100% 2.22cqw round,
+    radial-gradient(circle at left, transparent 0.23cqw, #000 0.3cqw) left /
+      100% 1.1cqw round,
+    radial-gradient(circle at right, transparent 0.23cqw, #000 0.3cqw) right /
+      100% 1.1cqw round;
+  mask-composite: intersect;
+}
+.clip {
+  position: absolute;
+  overflow: visible;
+  width: 3.75%;
+  right: 0.75%;
+  top: -1.6cqw;
+  transform: rotate(-17deg);
+  filter: drop-shadow(-0.16cqw 0.25cqw 0.16cqw #4b210ea1);
+}
+.home .composition {
+  width: 89%;
+  margin: 0 2% 2% auto;
+}
+.home .stage {
+  overflow: visible;
+}
+.home .canvas {
+  filter: drop-shadow(0 1.1cqw 0.75cqw #68361352);
+}
+.home .trail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.home .art .envelope:not(:has(svg)) {
+  transform: translate(-50%, -50%);
+  width: max(44px, var(--letter-width));
+  height: max(44px, var(--letter-height));
+  overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+.home .art .envelope:not(:has(svg)):hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--letter-width);
+  height: var(--letter-height);
+  outline: 2px dashed #1e2881;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.home .businesses {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.72em;
+  font:
+    900 7.1cqw/1.15 "Roboto Slab",
+    serif;
+  margin: 0.06em 0 0.42em;
+  letter-spacing: -0.03em;
+}
+.home .swap.p-button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0.08em 0.12em;
+  font-size: inherit;
+  border-radius: 22%;
+  transition:
+    color 0.2s,
+    transform 0.3s;
+}
+.home .swap:hover {
+  color: #d54907;
+  transform: rotate(180deg);
+}
+.home .swap svg {
+  stroke-width: 1.6;
+}
+.stub {
+  position: relative;
+  padding: 4.9cqw 4cqw 2cqw 2.7cqw;
+  font-size: max(16px, 1.85cqw);
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+}
+.stub h1 {
+  font:
+    700 6.05cqw/0.98 Oswald,
+    sans-serif;
+  letter-spacing: -0.043em;
+  margin: 0 0 0.24em -0.035em;
+}
+.stub p {
+  margin: 0;
+}
+.stamp {
+  position: absolute;
+  top: 0.45cqw;
+  right: 3.7cqw;
+  display: grid;
+  place-content: center;
+  width: 7.45cqw;
+  aspect-ratio: 1;
+  text-align: center;
+  font:
+    900 1.94cqw/0.92 "Golos Text",
+    sans-serif;
+  color: #ee580b;
+  transform: rotate(13deg);
+  mix-blend-mode: multiply;
+}
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./stamp.svg") center/contain no-repeat;
+}
+.stamp strong {
+  font-size: 1.4em;
+}
+.stub .offer {
+  border-top: 0.18cqw dashed;
+  margin: 1.45cqw 0 2cqw;
+  padding-top: 1.12cqw;
+  font-size: max(14px, 1.2cqw);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+.offer summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: max(16px, 1.58cqw);
+  letter-spacing: -0.03em;
+}
+.offer summary::-webkit-details-marker {
+  display: none;
+}
+.offer summary b {
+  display: block;
+  font:
+    900 2.7cqw/1.16 "Golos Text",
+    sans-serif;
+  letter-spacing: -0.015em;
+  color: #d94800;
+  margin-bottom: 0.12em;
+}
+.offer summary b::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 0.25em;
+  height: 0.25em;
+  margin: 0 0 0.18em 0.55em;
+  transform: rotate(45deg);
+  border: solid currentColor;
+  border-width: 0 0.065em 0.065em 0;
+}
+.offer[open] summary {
+  margin-bottom: 0.35em;
+}
+.offer[open] summary b::after {
+  transform: rotate(225deg);
+  margin-bottom: 0;
+}
+.offer summary:hover b {
+  color: #99320b;
+}
+.home .ticket-action.p-button {
+  position: relative;
+  width: 100%;
+  color: #320d23;
+  font:
+    900 2.85cqw/1.1 "Golos Text",
+    sans-serif;
+  letter-spacing: -0.015em;
+  padding: 1.65cqw 0.3cqw;
+  background: transparent;
+  border: 0;
+  gap: 0.5em;
+  filter: drop-shadow(0 0.28cqw 0.1cqw #81340884)
+    drop-shadow(0 0.6cqw 0.35cqw #a2592144);
+  transition:
+    transform 0.18s,
+    filter 0.18s;
+  transform: rotate(-0.8deg);
+}
+.ticket-action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ff8b22 var(--paper);
+  background-blend-mode: multiply;
+  border-radius: 0.6cqw;
+  box-shadow:
+    inset 0 2px 2px #fffffd80,
+    inset 0 -3px 2px #ce4d06;
+  mask:
+    radial-gradient(circle at left, transparent 0.44cqw, #000 0.5cqw) left /
+      100% 33.333%,
+    radial-gradient(circle at right, transparent 0.44cqw, #000 0.5cqw) right /
+      100% 33.333%;
+  mask-composite: intersect;
+}
+.home .ticket-action svg {
+  width: 0.94em;
+}
+.home .ticket-action:enabled:hover {
+  transform: translateY(-4px) rotate(0);
+}
+.home .ticket-action:enabled:active {
+  transform: translateY(2px);
+  filter: none;
+}
+.barcode {
+  margin: 1.5cqw 1cqw 0 auto;
+  height: 2.6cqw;
+  width: 42%;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 0.18cqw,
+    transparent 0.18cqw 0.33cqw,
+    currentColor 0.33cqw 0.75cqw,
+    transparent 0.75cqw 0.99cqw,
+    currentColor 0.99cqw 1.12cqw,
+    transparent 1.12cqw 1.42cqw,
+    currentColor 1.42cqw 1.73cqw,
+    transparent 1.73cqw 1.9cqw,
+    currentColor 1.9cqw 2cqw,
+    transparent 2cqw 2.22cqw
+  );
+}
+.home footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.7cqw 1.4cqw 1.2cqw;
+  font-size: max(14px, 1.12cqw);
+}
+.home footer a {
+  font-weight: 900;
+}
+.home footer a:hover {
+  text-decoration: underline;
+}
+.home .row {
+  position: absolute;
+  top: 1.8cqw;
+  left: 5%;
+  z-index: 1;
+}
+.stub:has(.journey) {
+  padding-block: 3cqw;
+}
+.journey {
+  font-size: max(15px, 1.42cqw);
+  min-height: 30cqw;
+}
+.journey h1 {
+  font-size: 4cqw;
+}
+.journey p {
+  margin-bottom: 0.5em;
+}
+.journey .receipt {
+  padding: 1.6cqw 1.5cqw;
+  margin: 0.8cqw 0 1cqw;
+  font-size: max(14px, 1.13cqw);
+  letter-spacing: -0.015em;
+  line-height: 1.48;
+}
+.journey .receipt strong {
+  font-size: 1.45em;
+}
+.journey .receipt h3 {
+  font-size: 1.12em;
+  margin-bottom: 0.4em;
+}
+.journey .receipt small {
+  font-size: 0.9em;
+}
+.stub h1 {
+  -webkit-text-stroke: 0.022em;
+}
+.home .stage.is-unavailable {
+  min-height: 16rem;
+}
+.home .row {
+  background: #fff5e6;
+  padding: 0.3em 0.65em;
+  border-radius: 0.6em;
+}
+@media (max-width: 860px) {
+  body:has(.ticket-nav) {
+    --spread: min(94vw, 600px);
+  }
+  .ticket-nav {
+    min-height: 72px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .ticket-nav .brand {
+    font-size: clamp(20px, 6cqw, 32px);
+  }
+  .ticket-nav .create-action {
+    font-size: 15px;
+    padding: 0.56em 0.7em;
+  }
+  .ticket-nav .p-button.secondary-action {
+    font-size: 0;
+    width: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    gap: 0;
+  }
+  .ticket-nav .p-button svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+  }
+  .home .street {
+    display: block;
+    padding: 3cqw 0 5cqw;
+  }
+  .home .street::before {
+    border-radius: 3cqw;
+    mask:
+      radial-gradient(circle 6cqw at left 0 top 0, var(--hole)),
+      radial-gradient(circle 6cqw at right 0 top 0, var(--hole)),
+      radial-gradient(circle 6cqw at left 0 bottom 0, var(--hole)),
+      radial-gradient(circle 6cqw at right 0 bottom 0, var(--hole)),
+      radial-gradient(circle at left, transparent 0.55cqw, #000 0.7cqw) left /
+        100% 3cqw round,
+      radial-gradient(circle at right, transparent 0.55cqw, #000 0.7cqw) right /
+        100% 3cqw round;
+    mask-composite: intersect;
+  }
+  .home::before {
+    width: 68%;
+    height: 60%;
+    top: auto;
+    bottom: calc(44px + 3em + 4cqw);
+    transform: rotate(2deg);
+  }
+  .clip {
+    width: 7%;
+    top: -3cqw;
+    right: 2%;
+  }
+  .home .composition {
+    width: 94%;
+    margin: auto;
+  }
+  .home .businesses {
+    font-size: 8cqw;
+    margin: 0;
+    gap: 0.7em;
+  }
+  .home .trail {
+    top: 2cqw;
+  }
+  .stub,
+  .stub:has(.journey) {
+    padding: 5cqw 7cqw 0;
+    margin-top: 3cqw;
+    font-size: clamp(16px, 4.7cqw, 22px);
+  }
+  .stub::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2cqw;
+    background: radial-gradient(circle, #bba8cd 45%, transparent 52%)
+      center/4cqw 2.6cqw repeat-x;
+  }
+  .stamp {
+    font-size: 5cqw;
+    width: 21cqw;
+    top: 4.5cqw;
+    right: 7cqw;
+  }
+  .stub h1 {
+    font-size: 12.5cqw;
+    margin-bottom: 0.28em;
+  }
+  .stub .offer {
+    margin: 3.5cqw 0;
+    padding-top: 2.5cqw;
+    border-width: 2px;
+    font-size: 0.9em;
+  }
+  .offer summary {
+    font-size: 1.05em;
+  }
+  .offer summary b {
+    font-size: 6.5cqw;
+  }
+  .home .ticket-action.p-button {
+    font-size: 6.8cqw;
+    padding-block: 4cqw;
+  }
+  .ticket-action::before {
+    border-radius: 2cqw;
+  }
+  .barcode {
+    height: 5cqw;
+    margin: 4cqw 0 0 auto;
+  }
+  .home footer {
+    flex-direction: column-reverse;
+    gap: 1em;
+    padding: 4cqw 0;
+    text-align: center;
+  }
+  .home footer a {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .journey {
+    font-size: 1em;
+    min-height: 0;
+  }
+  .journey .receipt {
+    padding: 5cqw;
+    margin-bottom: 4cqw;
+  }
+  .home .row {
+    top: 0;
+    font-size: 13px;
+    max-width: 90%;
+  }
+}
+@media (max-width: 430px) {
+  .ticket-nav .brand {
+    font-size: clamp(18px, 5cqw, 20px);
+  }
+  .ticket-nav .create-action {
+    font-size: 14px;
+    padding-inline: 0.65em;
+  }
+}
+@media (max-width: 365px) {
+  .ticket-nav .brand svg,
+  .ticket-nav .create-action svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .swap:hover,
+  .home .ticket-action:enabled:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-nav .brand svg,
+  .businesses > svg {
+    overflow: visible;
+  }
+  .ticket-nav .brand g {
+    transform-origin: 50% 50%;
+    --fan: 11deg;
+  }
+  .ticket-nav .brand g:last-child {
+    --fan: -11deg;
+  }
+  .ticket-nav .brand:is(:hover, :focus-visible) g,
+  .ticket-nav:has(+ .lively) .brand g {
+    animation: ticket-fan 680ms ease-in-out;
+  }
+  .clip g {
+    transform-origin: 50% 24%;
+  }
+  .clip:hover g,
+  .lively .clip g {
+    animation: clip-swing 850ms ease-in-out;
+  }
+  .businesses > svg:hover path,
+  .lively .businesses > svg path {
+    animation: footstep 480ms ease-in-out;
+  }
+  /* Each footprint consists of a sole and a heel. */
+  .businesses > svg path:is(:nth-child(2), :nth-child(3)) {
+    animation-delay: 230ms;
+  }
+  .lively .clip:not(:hover) g {
+    animation-delay: 420ms;
+  }
+  .stub .offer,
+  .journey .receipt {
+    animation: unfold 0.32s ease-out;
+    transform-origin: top;
+  }
+}
+@keyframes ticket-fan {
+  35% {
+    rotate: var(--fan);
+    translate: 0 -3px;
+  }
+  68% {
+    rotate: calc(var(--fan) * -0.25);
+  }
+}
+@keyframes clip-swing {
+  22% {
+    rotate: 9deg;
+  }
+  48% {
+    rotate: -6deg;
+  }
+  70% {
+    rotate: 3deg;
+  }
+  88% {
+    rotate: -1deg;
+  }
+}
+@keyframes footstep {
+  45% {
+    translate: 0 -13%;
+  }
+  76% {
+    translate: 0 3%;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(500px) rotateX(-35deg);
+  }
+}
