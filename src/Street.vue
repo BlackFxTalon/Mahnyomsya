@@ -85,8 +85,10 @@ function draw() {
         : -1;
     if (props.home) return direction.value === r ? 0.5 : -1;
     if (props.none) return still.value ? 0 : ms.value / duration;
-    if (props.demo && (!playing.value || still.value))
-      return r === direction.value ? 0.5 : -1;
+    // Both businesses keep their payment schedules, but only the selected
+    // business's incoming customer walks across the demo street.
+    if (props.demo && r !== direction.value) return -1;
+    if (props.demo && (!playing.value || still.value)) return 0.5;
     if (still.value) return -1;
     const next = stats.value[r].next;
     return next && next.at - ms.value <= 840
