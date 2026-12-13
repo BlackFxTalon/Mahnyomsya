@@ -223,15 +223,14 @@ export async function diorama(
         (mobile ? 30 : 0);
       const idx =
         p < 0.13 ? 0 : p > 4.9 ? 5 : Math.max(1, Math.min(4, Math.round(p)));
-      // The second customer walks his dog. Both poses share a leash hand
-      // about 135 source pixels ahead of the foot anchor.
       const walking = progress > 0 && progress < 1;
       const stride = walking && Math.floor(progress * 10) % 2 === 1;
-      const candidate = reverse && !f.neutral
-        ? stride || !textures.has("walkerPass")
-          ? "walker"
-          : "walkerPass"
-        : poses[idx];
+      const candidate =
+        reverse && !f.neutral
+          ? stride || !textures.has("walkerPass")
+            ? "walker"
+            : "walkerPass"
+          : poses[idx];
       const pose = textures.has(candidate) ? candidate : "anna";
       const a = assets.get(pose)!;
       const withDog = pose === "walker" || pose === "walkerPass";
@@ -247,19 +246,27 @@ export async function diorama(
       person.scale.set((flip * width) / a.width, width / a.width);
       shadow.position.set(x + (withDog ? 0 : 48), y + 5);
       shadow.scale.set(withDog ? 1 : width / 270);
-      const hand = withDog
-        ? { x: a.anchor.x + 135 / a.width, y: 0.52 }
-        : (a.hand ?? { x: 0.16, y: 0.3 });
+      // Free hand in each 820×710 walking pose. Keep the fingers over the flap.
+      const hand =
+        pose === "walker"
+          ? { x: 108 / a.width, y: 397 / a.height }
+          : pose === "walkerPass"
+            ? { x: 159 / a.width, y: 410 / a.height }
+            : (a.hand ?? { x: 0.16, y: 0.3 });
       const handX = x + (hand.x - a.anchor.x) * width * flip;
-      const handY = y + (hand.y - a.anchor.y) * person.height + 3;
+      const handY =
+        y + (hand.y - a.anchor.y) * person.height + (withDog ? 0 : 3);
+      letter.zIndex = withDog ? person.zIndex - 1 : assets.get("envelope")!.z;
+      letter.scale.set(
+        (issue ? 106 : mobile ? 125 : 110) / assets.get("envelope")!.width,
+      );
+      const gripX = withDog ? handX - letter.width * 0.27 : handX;
+      const gripY = withDog ? handY + letter.height * 0.88 : handY;
       letter.position.set(
         issue && !fromMint
           ? counterX
-          : handX + cut.hand * (fromMint ? 90 : -90),
-        issue && !fromMint ? 478 : handY + cut.hand * (fromMint ? -70 : 38),
-      );
-      letter.scale.set(
-        (issue ? 106 : mobile ? 125 : 110) / assets.get("envelope")!.width,
+          : gripX + cut.hand * (fromMint ? 90 : -90),
+        issue && !fromMint ? 478 : gripY + cut.hand * (fromMint ? -70 : 38),
       );
       letter.alpha = f.ambient ? 0 : 1 - cut.hand;
       // The idle home scene has no camera zoom. Match the HTML hit area
@@ -267,7 +274,8 @@ export async function diorama(
       if (f.home && f.story < 0) {
         envelope = {
           left: letter.x * scale + "px",
-          top: (letter.y + (mobile ? 30 : 0) - letter.height / 2) * scale + "px",
+          top:
+            (letter.y + (mobile ? 30 : 0) - letter.height / 2) * scale + "px",
           "--letter-width": letter.width * scale + "px",
           "--letter-height": letter.height * scale + "px",
         };
