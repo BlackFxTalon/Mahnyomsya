@@ -223,6 +223,23 @@ try {
   await click(a, "Вернуть подарок");
   await click(a, "Без акции");
   await amount(a, 0);
+  assert.equal(await btn(a, "История клиента").count(), 0);
+  const streetFrame = () => a.locator(".canvas canvas").screenshot();
+  await click(a, "7");
+  const paused = await streetFrame();
+  await a.waitForTimeout(450);
+  assert(paused.equals(await streetFrame()), "Прохожие движутся на паузе");
+  await click(a, "Продолжить");
+  await a.waitForTimeout(300);
+  await click(a, "Пауза");
+  assert(!paused.equals(await streetFrame()), "Прохожие не двигаются");
+  await click(a, "7");
+  assert(paused.equals(await streetFrame()), "Перемотка не восстановила кадр");
+  await click(a, "К итогу");
+  assert.equal(
+    (await a.locator(".total b").innerText()).replace(/\s/g, ""),
+    "0₽",
+  );
   await click(a, "Подарок");
   await click(a, "Повторить");
   await a.locator(".total").waitFor();

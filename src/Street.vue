@@ -74,7 +74,6 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let surface: Awaited<ReturnType<typeof street>>, observer: ResizeObserver;
 let timer = 0,
   previous = 0,
-  ambient = 0,
   control: AbortController,
   origin: HTMLElement | null = null;
 function draw() {
@@ -84,12 +83,8 @@ function draw() {
       return r === direction.value
         ? Math.min(1, Math.max(0, (storyMs.value - 800) / 2000))
         : -1;
-    if (props.home || props.none)
-      return direction.value === r
-        ? props.home || still.value
-          ? 0.5
-          : 0.5 - 0.42 * Math.cos(ambient / 1200)
-        : -1;
+    if (props.home) return direction.value === r ? 0.5 : -1;
+    if (props.none) return still.value ? 0 : ms.value / duration;
     if (props.demo && (!playing.value || still.value))
       return r === direction.value ? 0.5 : -1;
     if (still.value) return -1;
@@ -111,7 +106,6 @@ function draw() {
     ambient: !!props.none && !story.value,
     evening,
     neutral: !props.demo,
-    elapsed: still.value ? 0 : ambient,
   };
   try {
     const bounds = surface.render(frame);
@@ -132,13 +126,8 @@ function tick(now: number) {
     if (ended.value) playing.value = false;
   }
   if (story.value) storyMs.value = Math.min(5400, storyMs.value + dt);
-  ambient += dt;
   draw();
-  if (
-    playing.value ||
-    (story.value && storyMs.value < 5400) ||
-    (!story.value && props.none && surface && !still.value)
-  )
+  if (playing.value || (story.value && storyMs.value < 5400))
     timer = requestAnimationFrame(tick);
 }
 function wake() {
@@ -165,7 +154,7 @@ function toggle(event: MouseEvent) {
   wake();
 }
 function openStory() {
-  if (!props.demo || story.value) return;
+  if (!props.demo || props.none || story.value) return;
   origin = document.activeElement as HTMLElement;
   pause();
   story.value = true;
@@ -232,6 +221,7 @@ async function init() {
 watch(
   () => props.forecasts,
   () => {
+    if (props.none) story.value = false;
     playing.value = false;
     wake();
   },
@@ -524,7 +514,7 @@ onUnmounted(() => {
           ><SkipForward aria-hidden="true" />К итогу</Button
         >
         <Button
-          v-if="demo"
+          v-if="demo && !none"
           ref="trigger"
           variant="outlined"
           class="secondary-action"
@@ -541,7 +531,11 @@ onUnmounted(() => {
             : rub(stats.A.result + stats.B.result)
         }}</b>
       </p>
-      <small
+      <small v-if="none"
+        >Прохожие идут по своим делам. Без обмена подарками нет дополнительных
+        оплат и расходов на запуск.</small
+      >
+      <small v-else
         >Модель по вашим допущениям. Счётчики учитывают только оплаты. Разовые
         расходы списаны в начале.</small
       >

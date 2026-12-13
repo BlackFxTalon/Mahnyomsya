@@ -10,7 +10,6 @@ export type Frame = {
   ambient: boolean;
   evening: number;
   neutral: boolean;
-  elapsed: number;
 };
 export function imageUrl(file: string) {
   return "/art/" + file + "?v=" + encodeURIComponent(art!.version);

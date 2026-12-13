@@ -17,7 +17,6 @@ const layout: Record<string, [number, number, number]> = {
   station: [368, 632, 287],
   counter: [1070, 633, 235],
   sign: [455, 800, 106],
-  walker: [184, 762, 355],
 };
 const poses = [
   "annaStop",
@@ -189,14 +188,6 @@ export async function diorama(
     world.scale.set(scale * cut.zoom);
     const night = f.evening;
     for (const [id, s] of props) {
-      if (id === "walker") {
-        s.visible = f.ambient && !fromMint;
-        s.x = ((184 + f.elapsed * 0.069 + 190) % 1820) - 190;
-        s.texture =
-          textures.get(
-            Math.floor(f.elapsed / 310) % 2 ? "walkerPass" : "walker",
-          ) ?? textures.get("walker")!;
-      }
       s.alpha =
         id === "florist"
           ? (fromMint ? f.story >= 2100 : issue)
@@ -214,6 +205,7 @@ export async function diorama(
     let envelope;
     for (let i = 0; i < 2; i++) {
       const { person, letter, shadow } = people[i];
+      person.eventMode = letter.eventMode = f.ambient ? "none" : "static";
       const progress = i ? f.b : f.a;
       shadow.visible = person.visible = letter.visible = progress >= 0;
       if (progress < 0) continue;
@@ -225,28 +217,41 @@ export async function diorama(
       const source = path[k],
         target = path[k + 1];
       const origin = issue && !fromMint ? art.routes[route].issue : undefined;
-      const x = (origin?.x ?? source.x + (target.x - source.x) * u) * 1440;
-      const y =
-        ((origin?.y ?? source.y + (target.y - source.y) * u) * h) / scale -
-        (mobile ? 30 : 0);
+      // Passers-by stay on the pavement, away from both shop entrances.
+      const x = f.ambient
+        ? reverse
+          ? 185 + 865 * progress
+          : 1210 - 970 * progress
+        : (origin?.x ?? source.x + (target.x - source.x) * u) * 1440;
+      const y = f.ambient
+        ? (reverse ? 790 : 705) - (mobile ? 30 : 0)
+        : ((origin?.y ?? source.y + (target.y - source.y) * u) * h) / scale -
+          (mobile ? 30 : 0);
       const idx =
         p < 0.13 ? 0 : p > 4.9 ? 5 : Math.max(1, Math.min(4, Math.round(p)));
       const walking = progress > 0 && progress < 1;
-      const stride = walking && Math.floor(progress * 10) % 2 === 1;
+      const stride =
+        walking && Math.floor(progress * (f.ambient ? 60 : 10)) % 2 === 1;
       const candidate =
         reverse && !f.neutral
           ? stride || !textures.has("walkerPass")
             ? "walker"
             : "walkerPass"
-          : poses[idx];
+          : f.ambient
+            ? stride
+              ? "annaPass"
+              : "anna"
+            : poses[idx];
       const pose = textures.has(candidate) ? candidate : "anna";
       const a = assets.get(pose)!;
       const withDog = pose === "walker" || pose === "walkerPass";
       const width = withDog
         ? 385
-        : issue
-          ? 247
-          : sizes[k] + (sizes[k + 1] - sizes[k]) * u;
+        : f.ambient
+          ? 238
+          : issue
+            ? 247
+            : sizes[k] + (sizes[k + 1] - sizes[k]) * u;
       const flip = withDog ? 1 : issue || reverse ? -1 : 1;
       person.texture = textures.get(pose)!;
       person.anchor.set(a.anchor.x, a.anchor.y);
